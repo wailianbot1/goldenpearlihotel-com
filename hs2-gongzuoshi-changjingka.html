@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 工作室进不去与场景卡存放位置完整排查指南（PC 版）</title>
+<meta name="description" content="HS2 工作室进不去与场景卡存放位置完整排查指南（PC 版）">
+<link rel="canonical" href="https://wailianbot1.github.io/goldenpearlihotel-com/hs2-gongzuoshi-changjingka.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/goldenpearlihotel-com/">资料笔记</a></p>
+<h1>HS2 工作室进不去与场景卡存放位置完整排查指南（PC 版）</h1>
+<p>不少玩家在游玩 Honey Select 2（甜心选择2）或 AI 少女时，主程序可以正常启动，但一点击工作室（StudioNEOV2）就卡在加载界面、闪退，或者下载了别人分享的场景卡（Scene Card）却找不到存放目录、载入后人物动作不会播放。本文整理了工作室启动失败、场景卡存放路径、替换人物以及常见加载卡死的排查顺序，供新手和进阶玩家逐项对照。</p>
+<p>先说明两点基础前提：本站与本文整理的资料均与 ILLUSION、ILLGAMES 无隶属关系，仅作技术排查与玩法整理；Honey Select 2、AI 少女、HoneyCome 等作品均为 Windows PC 单机程序，仅支持电脑版（PC），没有手机版，请勿轻信所谓手机直装包或网页版入口。</p>
+<h2>一、工作室进不去或一直卡在加载界面怎么排查</h2>
+<ol><li><strong>检查安装路径是否包含中文或特殊符号</strong> 工作室依赖 BepInEx 插件框架和大量本地资源映射，如果游戏根目录放在带有中文文件夹名、空格或过长层级的磁盘路径下，StudioNEOV2 在初始化插件时极易直接卡死在进度条。建议将根目录保持在纯英文短路径下，例如 D:\HS2\。</li><li><strong>排查插件版本冲突与控制台报错</strong> 很多玩家在更新整合包或单独放入新插件后，会出现主游戏能进、工作室打不开的情况。打开根目录下的 BepInEx\LogOutput.log，搜索 Error 或 Exception，重点查看是不是某一个 Studio 专用插件（如旧版 Timeline、旧版 MaterialEditor 或重复的动画插件）引发的冲突。把冲突插件临时移出 BepInEx\plugins 目录后重启，通常就能定位问题。更详细的插件与 BepInEx 排查步骤可参考 <a href="https://goldenpearlihotel.com/zhuanti/chajian-bepinex/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 插件与 BepInEx 报错排查指南</a>。</li><li><strong>内存与虚拟内存不足</strong> 工作室在加载大型场景与高模服装时对内存消耗远高于主游戏。如果物理内存为 16GB 且系统关闭了虚拟内存，加载大型场景卡时容易直接无响应。建议在 Windows 系统高级设置中为游戏所在固态硬盘保留至少 16GB 至 24GB 的虚拟内存，并关闭浏览器等高占用后台程序。关于卡顿与帧数优化，可查阅 <a href="https://goldenpearlihotel.com/zhuanti/kadun-youhua/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 卡顿掉帧优化专题</a>。</li></ol>
+<h2>二、HS2 场景卡放在哪里？正确目录与读取方式</h2>
+<p>下载到的场景卡通常为 .png 格式图片文件，内部写入了场景坐标、灯光、道具与人物数据。不要把它当成普通图片重命名或用看图软件另存（重新压缩会破坏内置数据）。</p>
+<ul><li><strong>标准存放路径</strong>：游戏根目录\UserData\studio\scene\</li><li>放入该目录后，启动 StudioNEOV2，点击左上角系统菜单（System）→ 读取（Load），即可在列表中看到对应缩略图。</li><li>如果文件夹里场景卡过多导致列表卡顿，可以在 scene 目录下新建纯英文子文件夹分类管理，工作室默认支持按子目录切换。</li></ul>
+<h2>三、场景卡载入后怎么替换人物与播放动画</h2>
+<ol><li><strong>替换场景中的人物</strong> 载入场景卡后，在右侧工作区（Workspace）列表中选中原有角色节点，再点击左侧人物菜单中的「替换（Replace）」按钮，选择自己 UserData\chara\ 目录下的人物卡即可保留原有动作、灯光和镜头站位。如果导入人物后出现缺衣服、缺头发或皮肤异常，说明缺少对应的服装 MOD，可对照 <a href="https://goldenpearlihotel.com/zhuanti/renwuka-daoru/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 人物卡导入与缺件排查</a> 与 <a href="https://goldenpearlihotel.com/zhuanti/mod-fangzhi/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">MOD 放置目录说明</a> 补齐依赖。</li><li><strong>场景卡载入后怎么播放动画</strong> 带关键帧动画的场景通常依赖 Timeline 插件。载入后按快捷键 Ctrl + T 呼出 Timeline 面板，点击播放键即可按预设轨迹运行镜头与角色动作；如果按快捷键无反应，说明当前整合包未安装或禁用了 Timeline 插件。</li></ol>
+<h2>四、实用建议与延伸阅读</h2>
+<p>日常折腾场景卡和插件前，强烈建议先备份 UserData 文件夹，避免误操作覆盖辛苦整理的存档与卡片。更多 PC 版安装、汉化、整合包挑选与基础入门资料，可以前往 <a href="https://goldenpearlihotel.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">金珠游廊专题索引</a> 查阅，或直接访问 <a href="https://illusiong.com/?utm_source=github&amp;utm_campaign=goldenpearl-20261219">ILLUSION/ILLGAMES 游戏汇总站</a> 获取完整目录。</p>
+</body>
+</html>
