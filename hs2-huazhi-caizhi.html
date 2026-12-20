@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 画面设置与材质编辑器入门：解决进场景画质变低与模糊问题（PC 版）</title>
+<meta name="description" content="HS2 画面设置与材质编辑器入门：解决进场景画质变低与模糊问题（PC 版）">
+<link rel="canonical" href="https://wailianbot1.github.io/goldenpearlihotel-com/hs2-huazhi-caizhi.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/goldenpearlihotel-com/">资料笔记</a></p>
+<h1>HS2 画面设置与材质编辑器入门：解决进场景画质变低与模糊问题（PC 版）</h1>
+<p>不少玩家在运行 Honey Select 2（甜心选择2）时，会遇到一个很常见的困扰：明明显卡性能不错，刚进主界面画质还算清晰，但一进入实际场景或者工作室拉近镜头，人物皮肤和背景就突然变糊、边缘锯齿严重，或者画面发灰发暗。本文围绕 HS2 最佳画面设置、进场景画质下降排查以及材质编辑器（MaterialEditor）基础用法，给出一套可直接照抄的排查与优化思路。</p>
+<p>在开始之前先说明：本文内容与 ILLUSION、ILLGAMES 无隶属关系，仅作 PC 单机画面调优与技术参考；Honey Select 2、AI 少女、HoneyCome 等作品均为 Windows 电脑版（PC），没有手机版，请勿下载来路不明的移动端安装包。</p>
+<h2>一、为什么 HS2 一进场景画质就变低？三大常见原因</h2>
+<ol><li><strong>启动器画质档位与分辨率未对齐</strong> 首次启动游戏时，如果通过 InitSetting.exe 选择了默认中等画质或较低的窗口分辨率，进入复杂场景后贴图采样和阴影精度会明显缩水。建议在启动器中直接勾选与显示器一致的原生分辨率（如 1920x1080 或 2560x1440），画质档位选最高（Performance/Normal 视显卡而定，主流独显建议选最高档）。</li><li><strong>景深（Depth of Field）与动态模糊拉低清晰度</strong> 很多玩家反映「工作室视角拉近了就模糊」，这往往不是贴图坏了，而是默认开启了景深虚化或雾效。在游戏内图形设置或工作室场景效果面板（Scene Effects）中，将 Depth of Field（景深）关闭或调低模糊强度，并适当降低 Bloom（泛光）数值，人物轮廓与发丝清晰度会立刻提升。</li><li><strong>抗锯齿与渲染缩放插件冲突</strong> 部分整合包内置了 GraphicSettings 或 DHH 画面增强插件。如果同时开启了多套后处理预设，反而会导致画面过曝、发灰或帧率暴跌。建议只保留一套常用画质插件，其余暂时禁用。如果同时伴随明显掉帧或显卡占用率偏低，可对照 <a href="https://goldenpearlihotel.com/zhuanti/kadun-youhua/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 卡顿与显卡占用优化指南</a> 检查电源计划与独显调用设置。</li></ol>
+<h2>二、HS2 最佳画面设置推荐参数（兼顾清晰度与流畅度）</h2>
+<ul><li><strong>分辨率</strong>：与显示器原生分辨率一致，开启无边框窗口或全屏。</li><li><strong>阴影（Shadow）</strong>：中或高，阴影距离不必拉满，可节省大量显存。</li><li><strong>抗锯齿（Anti-Aliasing）</strong>：优先使用插件提供的 TAA 或 SMAA，避免老旧 MSAA 带来过大性能开销。</li><li><strong>景深与泛光</strong>：日常游玩建议关闭景深、泛光调至 0.2 以下；仅在工作室静态构图时按需微调。</li><li><strong>显卡驱动控制面板</strong>：在 NVIDIA 控制面板中为游戏主程序指定「高性能处理器」，纹理过滤质量设为「高质量」。</li></ul>
+<h2>三、材质编辑器（MaterialEditor）基础用法与报错处理</h2>
+<p>想要进一步提升人物皮肤质感、服装金属光泽或替换局部贴图，通常需要用到 BepInEx 生态下的 MaterialEditor 插件。</p>
+<ol><li><strong>怎么打开材质编辑器</strong> 在捏人界面或工作室选中角色后，点击右侧面板中的「Material Editor」按钮即可展开各部位材质列表。建议修改前先单独另存一张人物卡，防止调乱参数无法还原。</li><li><strong>常见材质包出错怎么排查</strong> 如果在控制台看到材质加载报错，或者服装呈现纯紫/纯黑贴图，大多是缺少对应的 Shader 资源或插件版本过旧。此时应检查 BepInEx\plugins 下是否存在重复的 MaterialEditor DLL 文件，并确认依赖框架完整。相关报错排查方法可参考 <a href="https://goldenpearlihotel.com/zhuanti/chajian-bepinex/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HS2 插件与 BepInEx 报错处理专题</a> 以及 <a href="https://goldenpearlihotel.com/zhuanti/zhenghebao-xuanze/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">整合包挑选与清理重复 MOD 指南</a>。</li></ol>
+<h2>四、延伸参考</h2>
+<p>画面调优完成后，建议顺手备份配置文件与人物卡，以免重装整合包时丢失自定义预设。更多配置要求、汉化、存档备份与常见问题解答，欢迎查阅 <a href="https://goldenpearlihotel.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">金珠游廊专题汇总</a>，完整 PC 游戏目录与资源索引请访问 <a href="https://illusiong.com/?utm_source=github&amp;utm_campaign=goldenpearl-20261219">ILLUSION/ILLGAMES 综合站</a>。</p>
+</body>
+</html>
