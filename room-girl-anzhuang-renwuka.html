@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room Girl PC 整合包安装、人物卡复制后不显示与卡顿优化排查指南</title>
+<meta name="description" content="Room Girl PC 整合包安装、人物卡复制后不显示与卡顿优化排查指南">
+<link rel="canonical" href="https://wailianbot1.github.io/goldenpearlihotel-com/room-girl-anzhuang-renwuka.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/goldenpearlihotel-com/">资料笔记</a></p>
+<h1>Room Girl PC 整合包安装、人物卡复制后不显示与卡顿优化排查指南</h1>
+<p>不少玩家在体验 Room Girl（简称 RG）PC 版时，常会卡在四个实际问题上：刚解压好的免安装整合包启动无反应、把人物卡复制进文件夹后游戏里根本不显示、找不到本地存档位置、或者切换场景与多人同屏时明显掉帧卡顿。下面按步骤给出一套可直接照做的 PC 端排查清单。说明：Room Girl 为 Windows PC 端作品，没有手机版；金珠游廊（goldenpearlihotel.com）与 ILLUSION、ILLGAMES 无隶属关系。</p>
+<h2>一、Room Girl 整合包解压与启动前检查</h2>
+<ol><li><strong>路径必须全英文且层级简短</strong>：解压目录中不要包含中文、空格或特殊符号（推荐 D:\Games\RoomGirl\），避免 Unity 引擎或 BepInEx 插件读取路径失败导致黑屏、闪退或无响应。</li><li><strong>解压完整与防误杀</strong>：分卷压缩包需全部放在同一目录再从第一个分卷解压；如果启动器或 winhttp.dll 被安全软件隔离，进游戏后会出现汉化失效或插件全部不加载的情况，需将游戏目录加入信任区。</li><li><strong>补齐运行库</strong>：提前安装 VC++ 2015–2022 运行库与 DirectX 常用组件，并确保显卡驱动为近期稳定版本。更多通用安装与解压排错可参考 <a href="https://goldenpearlihotel.com/zhuanti/anzhuang-jieya/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1223">安装与解压排查指南</a>。</li></ol>
+<h2>二、Room Girl 人物卡复制后不显示怎么办？</h2>
+<p>把下载的 PNG 人物卡放进目录却在角色列表里看不到，常见原因有三个：</p>
+<ol><li><strong>放错了子目录</strong>：Room Girl 人物卡分为男性与女性两个独立目录，通常位于 UserData\chara\female\ 与 UserData\chara\male\。把女性卡放进根目录或男性目录都不会被识别。</li><li><strong>混用了其他作品的人物卡</strong>：HS2、AI少女与 Room Girl 虽然同属 3D 捏人体系，但人物卡数据结构存在差异，直接把其他作品的人物卡原样复制进 RG 目录往往无法读取或模型异常，需要确认卡片标注适用作品或使用对应转换工具。</li><li><strong>缺少对应服装 mod 或卡片损坏</strong>：如果人物卡在列表里能看到缩略图但读取后缺衣报错，说明本地 mods 目录缺少对应 .zipmod 或前置插件。排查思路可对照 <a href="https://goldenpearlihotel.com/zhuanti/renwuka-daoru/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1223">人物卡导入指南</a> 与 <a href="https://goldenpearlihotel.com/zhuanti/mod-fangzhi/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1223">MOD 放置目录说明</a>。</li></ol>
+<h2>三、Room Girl 存档文件在哪里？怎么安全备份？</h2>
+<p>Room Girl 的进度存档与人物/服装数据主要保存在游戏根目录的 UserData 文件夹内（例如 UserData\save\、UserData\chara\、UserData\coordinate\）。在更换整合包版本、清理插件或重装系统前，只需完整打包备份整个 UserData 目录，日后直接覆盖即可无缝还原，具体做法也可参考 <a href="https://goldenpearlihotel.com/zhuanti/cundang-beifen/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1223">存档位置与备份指南</a>。</p>
+<h2>四、Room Girl 卡顿掉帧怎么设置不卡？</h2>
+<ol><li><strong>先切独立显卡</strong>：笔记本或双显卡主机务必在系统图形设置中将 RoomGirl.exe 指定为高性能独立显卡运行。</li><li><strong>合理降档阴影与抗锯齿</strong>：在启动器或画质插件中，优先把实时阴影质量、SSAO 与镜面反射降一档，对帧率提升最明显；高分辨率屏幕可先以 1080P 窗口化测试稳定性。</li><li><strong>控制同屏与常驻插件数量</strong>：关闭用不到的高耗能后期特效插件，避免显存爆满引发长时间卡顿。更多帧数优化方法见 <a href="https://goldenpearlihotel.com/zhuanti/kadun-youhua/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1223">卡顿与帧数优化专题</a>。</li></ol>
+<p>如果你不想花时间逐个排查缺失依赖、汉化补丁与运行库，可以直接前往 <a href="https://illusiong.com?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1223">illusiong.com</a> 获取已预配好汉化、常用插件与运行库的 PC 完整整合版，也可在 <a href="https://goldenpearlihotel.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1223">金珠游廊（goldenpearlihotel.com）</a> 查阅更多 PC 端排错专题；需要稳定网络环境访问海外资料时可搭配 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1223">逍遥阁</a>。</p>
+</body>
+</html>
