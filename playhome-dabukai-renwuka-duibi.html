@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlayHome PC 版打不开无响应、人物卡导入失败、按 E 人物变黑与 HS2 对比指南</title>
+<meta name="description" content="PlayHome PC 版打不开无响应、人物卡导入失败、按 E 人物变黑与 HS2 对比指南">
+<link rel="canonical" href="https://wailianbot1.github.io/goldenpearlihotel-com/playhome-dabukai-renwuka-duibi.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/goldenpearlihotel-com/">资料笔记</a></p>
+<h1>PlayHome PC 版打不开无响应、人物卡导入失败、按 E 人物变黑与 HS2 对比指南</h1>
+<p>说明：本文为玩家技术排查整理，与 ILLUSION、ILLGAMES 无隶属关系。PlayHome 与 HS2 均仅支持 PC（Windows）平台，没有手机版。</p>
+<p>PlayHome 作为经典的 3D 模拟作品，至今仍有大量 PC 玩家在重温或搭配各类人物卡与场景游玩。由于作品年代较早、运行库依赖与现行 Windows 10/11 环境存在差异，新装用户经常遇到双击打不开无响应、人物卡导入后找不到、操作时按 E 键人物发黑等典型问题。下面按实操顺序逐一拆解。</p>
+<h2>一、PlayHome 双击打不开或无响应怎么办</h2>
+<p>双击启动器或主程序后毫无反应，或任务管理器里闪现即退，优先按以下四步排查：</p>
+<ol><li><strong>检查安装路径</strong>：确保路径全英文且不含特殊符号，避免直接解压在桌面或系统盘的 Program Files 目录下，防止权限不足无法写入配置文件。</li><li><strong>补齐运行库</strong>：PlayHome 依赖旧版 Visual C++ 运行库（2013/2015–2022 x64）与 DirectX 9.0c 常用组件，缺失时会直接静默退出。</li><li><strong>关闭后台冲突软件</strong>：部分帧率监控、录屏悬浮窗或第三方输入法会在 Unity 初始化阶段触发崩溃，测试时建议先切回系统自带英文输入法并关闭悬浮覆盖层。</li><li><strong>显卡与分辨率设置</strong>：高分屏（2K/4K）玩家可在启动器中先勾选窗口化与 1920×1080 分辨率，确认能稳定进入后再逐步调高画质。更多通用启动故障可参考 <a href="https://goldenpearlihotel.com/zhuanti/shantui-dabukai/?utm_source=github">闪退与打不开排查</a>。</li></ol>
+<h2>二、PlayHome 人物卡导入后不显示怎么解决</h2>
+<p>PlayHome 的角色卡为 PNG 格式，默认需要放入游戏根目录的 UserData/Chara/female 或 male 对应子文件夹中，不能直接丢在 UserData 根目录，也不能把 HS2、AI少女 或 HoneyCome 的角色卡直接跨代混放。如果路径正确仍不显示，常见原因有两个：一是压缩包下载或传输时损坏，导致 PNG 尾部的角色数据块丢失；二是角色卡依赖特定的发型、服装或材质 mod，缺少对应扩展包时可能显示为空白模型或加载失败。关于角色卡目录与跨版本区别，可查阅 <a href="https://goldenpearlihotel.com/zhuanti/renwuka-daoru/?utm_source=github">人物卡导入说明</a>。</p>
+<h2>三、按 E 键人物变黑或贴图发暗怎么处理</h2>
+<p>在 PlayHome 场景或工作室中按下 E 键后出现人物整体变黑、肤色异常发暗，多数与光影插件、材质着色器缓存或显卡驱动的兼容性有关。排查顺序如下：首先检查是否启用了过期的画质增强或阴影补丁，尝试在插件设置中重置光照预设；其次更新或回退显卡驱动至稳定版本，并在显卡控制面板中将程序的各向异性过滤与抗锯齿设为「由应用程序控制」；若仅特定人物卡发黑，则大概率是该卡片使用了当前版本缺失的自定义皮肤材质包，切换默认皮肤即可验证。</p>
+<h2>四、PlayHome 和 HS2（甜心选择2）怎么选</h2>
+<p>很多玩家会在 PlayHome 与 HS2 之间犹豫：</p>
+<ul><li><strong>配置与流畅度</strong>：PlayHome 对显卡和内存的要求相对更低，老旧笔记本或中低配台式机也能较流畅运行；HS2 画质、材质精度与光影表现更出色，但对显存与固态硬盘空间要求更高。</li><li><strong>插件与资源生态</strong>：HS2 拥有更完善的 BepInEx 插件体系、工作室场景生态与海量现成角色卡，上手门槛与排错资料都更丰富。</li></ul>
+<p>如果硬件条件允许，建议优先体验整理完善的 HS2 PC 整合版；想同时收藏 PlayHome 与 HS2 的免折腾整合资源、配套汉化与基础运行环境说明，可直接访问 <a href="https://illusiong.com/?utm_source=github">主站资源入口</a> 查看各版本对比与安装指引，或结合 <a href="https://goldenpearlihotel.com/zhuanti/zhenghebao-xuanze/?utm_source=github">整合包选择指南</a> 按自身电脑配置挑选合适版本。</p>
+</body>
+</html>
