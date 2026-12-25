@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 人物变黑、角色黑皮肤、绿色贴图与显卡占用低卡顿排查指南</title>
+<meta name="description" content="HS2 人物变黑、角色黑皮肤、绿色贴图与显卡占用低卡顿排查指南">
+<link rel="canonical" href="https://wailianbot1.github.io/goldenpearlihotel-com/hs2-renwu-bianhei-xianka-kadun.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/goldenpearlihotel-com/">资料笔记</a></p>
+<h1>HS2 人物变黑、角色黑皮肤、绿色贴图与显卡占用低卡顿排查指南</h1>
+<p>说明：本文为 HoneySelect 2（HS2）与 AI 少女 PC 端画面与性能排错整理，与 ILLUSION、ILLGAMES 无隶属关系。相关作品均仅支持 PC（Windows）平台，没有手机版，请勿下载来源不明的移动端壳包。</p>
+<p>在使用 HS2 或 AI 少女整合包加载人物卡时，玩家最常遇到两类影响体验的问题：一类是人物加载后皮肤变黑、出现绿色块或异常反光；另一类是明明显卡性能足够，游戏内却显卡占用率偏低、帧数不稳、切换场景或载入人物时特别慢。本文按发生频率从高到低梳理具体原因与处理办法。</p>
+<p>如需查阅完整的 PC 端系列作品索引、整合包版本说明及专题教程，可前往 <a href="https://illusiong.com/?utm_source=github">https://illusiong.com?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1225</a>，或查看本站 <a href="https://goldenpearlihotel.com/zhuanti/heiping-shezhi-huifu/?utm_source=github">HS2 黑屏与设置恢复指南</a>、<a href="https://goldenpearlihotel.com/zhuanti/mod-fangzhi/?utm_source=github">mod 放置目录说明</a> 与 <a href="https://goldenpearlihotel.com/zhuanti/peizhi-yaoqiu/?utm_source=github">配置要求参考</a>。</p>
+<h2>一、HS2 人物变黑、皮肤发黑的常见原因</h2>
+<p>加载人物卡后角色整体变黑、五官发暗甚至只剩轮廓，通常由以下四点导致：</p>
+<ol><li><strong>缺少对应皮肤贴图或材质插件</strong>：人物卡使用了第三方皮肤 Overlay 或 Material Editor 自定义材质，但本地 mods 目录缺少该 zipmod，游戏找不到贴图就会渲染成纯黑。</li><li><strong>光照与 Graphics 预设冲突</strong>：部分高画质预设关闭了默认主光源，或把环境光强度调至极低。按快捷键呼出 Graphics 插件后，先切回默认预设（Default），观察肤色是否立即恢复。</li><li><strong>Shader 渲染异常或版本过旧</strong>：旧版整合包搭配新卡片时，皮肤着色器无法编译会发黑。检查 BepInEx/LogOutput.log 中是否有 Shader 报错，更新对应渲染插件即可。</li><li><strong>中文路径导致资源读取失败</strong>：游戏目录包含中文或特殊符号时，部分插件无法正确读取外部贴图，将游戏整体移至纯英文短路径（例如 D:\Games\HS2）后重启测试。</li></ol>
+<h2>二、人物身上出现绿色贴图怎么处理</h2>
+<p>如果角色服装、头发或身体局部变成显眼的纯绿色或荧光绿，基本可以确认是 <strong>缺失法线贴图/遮罩贴图</strong> 或 <strong>DX11 纹理压缩不兼容</strong>。处理方法很直接：</p>
+<ol><li>打开人物卡作者附带的依赖列表，补全缺失的服装与纹身 zipmod；</li><li>若使用自定义覆盖贴图，确认图片格式为标准 PNG 且分辨率为 2 的幂次（如 1024×1024、2048×2048）；</li><li>关闭显卡控制面板里强制开启的锐化或第三方滤镜覆盖，避免与 Unity 引擎渲染管线冲突。</li></ol>
+<h2>三、为什么 HS2 显卡占用低、AI 少女载入慢且卡顿</h2>
+<p>很多玩家发现任务管理器里显卡占用率只有 30%–40%，帧率却上不去，或者 AI 少女进图、换装载入耗时很久。这是因为这两款基于 Unity 引擎的 PC 作品存在明显的单核 CPU 瓶颈与磁盘 IO 压力：</p>
+<ol><li><strong>单核 CPU 与物理运算吃重</strong>：当同屏人物数量较多，且同时开启高精度骨骼物理（如头发、衣物动态碰撞）时，主线程忙于计算物理帧，显卡只能等待数据，表现为「吃 CPU、显卡跑不满」。适当降低非主角的物理计算精度，帧率会明显回升。</li><li><strong>zipmod 数量过多拖慢磁盘与内存加载</strong>：将游戏放在机械硬盘（HDD）且 mods 目录超过数千个文件时，启动与切换场景会长时间卡顿。优先将游戏目录迁移至 NVMe 固态硬盘（SSD），并清理长期不用的重复旧包。</li><li><strong>双显卡笔记本未强制走独立显卡</strong>：在 Windows「设置 → 系统 → 屏幕 → 图形」中，将 HoneySelect2.exe、StudioNEOV2.exe 与 AI-Syoujyo.exe 手动指定为「高性能」独立显卡，并关闭省电模式。</li><li><strong>合理控制阴影与渲染分辨率</strong>：阴影贴图分辨率与超采样倍率对显存和帧率影响最大，显存 8GB 以下的显卡建议保持 1080P 原生分辨率，关闭过高的全局实时阴影。</li></ol>
+<h2>四、排错顺序建议</h2>
+<p>遇到画面异常或掉帧时，建议按照「移至英文路径 → 切回默认 Graphics 预设 → 核对 LogOutput.log 缺失 mod → 迁移 SSD 并指定独显」的顺序逐项排除，不要盲目覆盖原版 abdata 文件。更多 I社与 ILLGAMES 系列 PC 端指南与索引，请访问 <a href="https://illusiong.com/?utm_source=github">https://illusiong.com?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1225</a>。</p>
+</body>
+</html>
