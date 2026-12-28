@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2捏人界面无反应、捏人界面很卡与 HS2 VR模式白屏排查指南（PC 版）</title>
+<meta name="description" content="HS2捏人界面无反应、捏人界面很卡与 HS2 VR模式白屏排查指南（PC 版）">
+<link rel="canonical" href="https://wailianbot1.github.io/goldenpearlihotel-com/hs2-nieren-wufanying-vr-baiping.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/goldenpearlihotel-com/">资料笔记</a></p>
+<h1>HS2捏人界面无反应、捏人界面很卡与 HS2 VR模式白屏排查指南（PC 版）</h1>
+<p>说明：本文为独立整理的 PC 游戏实操文档，与 ILLUSION、ILLGAMES 无隶属关系。HS2 及同类 3D 捏人作品仅支持 PC（Windows）平台，没有手机版，文中不提供任何第三方网盘或外部下载链接。</p>
+<p>Honey Select 2（HS2）玩家在捏人和 VR 模式里常遇到两类问题：一是进入捏人界面后点击无反应、切换人物很卡，二是打开 VR 模式后画面白屏、VR 模式下滚轮用不了。这两类问题看起来不同，但排查思路一致，都是先看显示与设备，再查插件和 Mod，最后看日志。本文按这个顺序整理。</p>
+<h2>一、HS2捏人界面无反应怎么解决</h2>
+<p>进入捏人界面后，点击菜单没有反应、人物不切换或保存按钮失灵，可以按下面几步检查：</p>
+<ol><li><strong>先换一张基础人物卡测试</strong>：如果换成不依赖额外 Mod 的人物卡后恢复正常，说明问题出在原人物卡引用的服装、发型或身体 Mod 上。</li><li><strong>排查捏人类插件冲突</strong>：扩展滑条、服装选择增强、姿势调整等插件都可能接管界面点击事件。关闭游戏后，把最近新增的插件移到临时文件夹，再启动测试；恢复正常后一半一半放回，找到冲突的那个。</li><li><strong>检查后台输入占用</strong>：录屏、手柄映射、屏幕取色类软件可能抢走鼠标焦点。全部关闭后再进入捏人界面。</li><li><strong>查看日志</strong>：打开 BepInEx/LogOutput.log，搜索 Exception 或 NullReference，报错前后出现的插件名就是重点怀疑对象。</li></ol>
+<p>人物卡导入后部件缺失的情况，可参考 <a href="https://goldenpearlihotel.com/zhuanti/renwuka-daoru/?utm_source=github">人物卡导入教程</a>。</p>
+<h2>二、HS2捏人界面很卡的优化</h2>
+<p>捏人界面拖动滑条明显卡顿、切换服装要等好几秒，通常和资源量有关：</p>
+<ol><li><strong>Mod 数量过多</strong>：mods 目录里积累了大量不用的服装和发型包，会拖慢捏人界面的列表加载。把长期不用的包移出目录，或用整合包自带的整理方式分类。</li><li><strong>重复 Mod</strong>：同一个包存在多个版本时会重复加载。按文件名搜索并只保留一个版本。</li><li><strong>画质设置过高</strong>：抗锯齿、阴影质量拉满时，捏人界面的实时预览也会变慢。适当降低后再观察。</li><li><strong>显卡驱动与后台程序</strong>：更新显卡驱动，关闭占用显存的浏览器标签页和其他游戏。</li></ol>
+<p>更多卡顿优化方法见 <a href="https://goldenpearlihotel.com/zhuanti/kadun-youhua/?utm_source=github">HS2 卡顿优化专题</a>，Mod 目录规则见 <a href="https://goldenpearlihotel.com/zhuanti/mod-fangzhi/?utm_source=github">Mod 放置与目录说明</a>。</p>
+<h2>三、HS2 VR模式白屏怎么办</h2>
+<p>打开 VR 模式后头显或显示器白屏，可以依次检查：</p>
+<ol><li><strong>确认 VR 设备连接正常</strong>：先在 VR 平台软件里确认头显已被识别，再启动游戏。</li><li><strong>检查 VR 相关补丁和插件版本</strong>：VR 模式依赖对应的补丁或插件，版本和游戏本体不一致时容易白屏。</li><li><strong>切换显示输出</strong>：部分电脑同时接了多个显示器时，VR 画面会输出到错误的显示器。只保留主显示器测试一次。</li><li><strong>排除画质插件冲突</strong>：画质增强、后处理类插件可能和 VR 渲染冲突。临时移出后再进入 VR 模式。</li></ol>
+<p>地图加载和 VR 截图相关的问题，可继续阅读 <a href="https://goldenpearlihotel.com/zhuanti/hs2-ditu-vr/?utm_source=github">HS2 地图与 VR 专题</a>。</p>
+<h2>四、HS2 VR模式下滚轮用不了</h2>
+<p>VR 模式下滚轮失灵，多半是输入映射问题：</p>
+<ol><li>检查 VR 手柄的按键映射是否被其他插件改写，恢复默认映射后再试。</li><li>如果同时连接了普通鼠标，尝试拔掉或禁用其中一个输入设备，避免两者冲突。</li><li>更新 VR 平台软件和手柄固件后重新启动游戏。</li></ol>
+<h2>五、通用建议</h2>
+<ul><li>游戏放在纯英文、层级较浅的路径下，例如 D:/Games/HS2。</li><li>每次加插件、换 Mod 前备份 BepInEx、mods 和 UserData。</li><li>尽量使用版本统一的 PC 整合环境，减少插件之间的版本冲突。</li></ul>
+<p>更多 PC 端作品导航与排错汇总请访问 <a href="https://goldenpearlihotel.com/?utm_source=github">金珠游廊</a> 与 <a href="https://illusiong.com/?utm_source=github">illusiong.com</a>。</p>
+</body>
+</html>
