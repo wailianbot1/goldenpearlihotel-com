@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2中文语音包怎么导入、放在哪里与导入后没有声音排查指南（PC 版）</title>
+<meta name="description" content="HS2中文语音包怎么导入、放在哪里与导入后没有声音排查指南（PC 版）">
+<link rel="canonical" href="https://wailianbot1.github.io/goldenpearlihotel-com/hs2-zhongwen-yuyinbao.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/goldenpearlihotel-com/">资料笔记</a></p>
+<h1><a href="https://goldenpearlihotel.com/zhuanti/hanhua-buding/?utm_source=github">HS2中文语音包怎么导入、放在哪里与导入后没有声音排查指南（PC 版）</a></h1>
+<blockquote>
+<p>说明：本文为独立整理的 PC 游戏实操文档，与 ILLUSION、ILLGAMES 无隶属关系。Honey Select 2（HS2）及同类作品仅支持 PC（Windows）平台，没有手机版；文中不提供任何第三方网盘或外部下载链接。</p>
+</blockquote>
+<p>HS2 的界面汉化和中文语音是两回事。界面变成中文，并不代表角色语音也会变成中文。很多玩家装完汉化补丁后，还想导入中文语音包，却不确定文件该放在哪里，或者导入后仍然是原来的声音。下面按准备、放置、测试和回退的顺序说明。</p>
+<h2>一、导入前先确认语音包的类型</h2>
+<p>不同语音包的制作方式不一样，没有一个适用于所有语音包的固定目录。先完整解压到一个单独的临时文件夹，阅读压缩包内附带的说明文件，再判断属于哪一种：
+1. <strong>替换资源型</strong>：解压后能看到与游戏根目录相同的文件夹结构，需要按说明合并到游戏目录。
+2. <strong>Mod 加载型</strong>：文件是 zipmod 或其他由加载器读取的格式，通常要放进 <code>mods</code> 目录。
+3. <strong>插件型</strong>：附带 DLL 文件，需要配合 BepInEx 使用，DLL 一般放在 <code>BepInEx/plugins</code>。</p>
+<p>同时核对语音包注明适用的游戏版本。HS2 本体和带 DX 追加包的版本、不同整合包之间，文件结构可能不同。</p>
+<h2>二、备份后再放置文件</h2>
+<p>关闭游戏，备份 <code>UserData</code>、<code>BepInEx</code>，以及语音包将要覆盖的原有文件。找到真正的游戏根目录，也就是存放游戏启动程序的那一层。</p>
+<p>放置时最常见的错误是多套了一层文件夹。例如解压后得到 <code>语音包/语音包/mods/...</code>，如果把外层整个复制进去，游戏就读不到。应打开内层，确认 <code>mods</code> 或 <code>BepInEx</code> 与游戏根目录中的同名目录合并。各类文件的放置规则可参考 <a href="https://goldenpearlihotel.com/zhuanti/mod-fangzhi/?utm_source=github">Mod 放置与目录说明</a>。</p>
+<h2>三、导入后仍然是原语音或没有声音</h2>
+<ol>
+<li><strong>完全重启游戏</strong>：语音资源通常在启动时加载，放好文件后要退出并重新启动。</li>
+<li><strong>检查游戏内声音设置</strong>：确认主音量和角色语音音量没有被调低或静音，并检查 Windows 当前的声音输出设备。</li>
+<li><strong>检查前置插件</strong>：如果语音包依赖某个加载插件，打开 <code>BepInEx/LogOutput.log</code>，搜索 <code>Missing</code>、<code>Error</code>、<code>Exception</code>。插件安装方法见 <a href="https://goldenpearlihotel.com/zhuanti/chajian-bepinex/?utm_source=github">插件与 BepInEx 专题</a>。</li>
+<li><strong>检查是否只有部分语音</strong>：有些语音包只替换部分角色或部分场景，其余内容保留原声属于正常情况。</li>
+<li><strong>排除多个语音包冲突</strong>：同时安装两个修改相同语音的包，可能互相覆盖。先只保留一个测试。</li>
+</ol>
+<h2>四、导入后闪退或打不开怎么办</h2>
+<p>关闭游戏，把刚加入的语音包文件移出，恢复之前备份的原文件，再启动确认游戏能否恢复。如果恢复后正常，说明语音包与当前版本或其他插件不兼容，不要反复覆盖安装。更多处理步骤见 <a href="https://goldenpearlihotel.com/zhuanti/shantui-dabukai/?utm_source=github">闪退与打不开排查</a>。</p>
+<h2>五、使用建议</h2>
+<p>先让游戏本体稳定运行，再装界面汉化，最后单独安装语音包，每一步都启动测试一次。选择整合包时，也先看清它包含的是界面汉化还是同时包含语音，可参考 <a href="https://goldenpearlihotel.com/zhuanti/zhenghebao-xuanze/?utm_source=github">整合包选择专题</a>。</p>
+<p>更多 PC 作品导航见 <a href="https://goldenpearlihotel.com/?utm_source=github">金珠游廊</a> 与 <a href="https://illusiong.com/?utm_source=github">illusiong.com</a>。</p>
+</body>
+</html>
